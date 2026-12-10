@@ -1,0 +1,6 @@
+# Only the addon goes into Asset Library / GitHub archive downloads.
+/demo export-ignore
+/tools export-ignore
+/project.godot export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore

@@ -1,0 +1,126 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://addons/nedo/nedo_cloth.gd" id="1_cloth"]
+[ext_resource type="Script" path="res://addons/nedo/nedo_collider.gd" id="2_collider"]
+[ext_resource type="Script" path="res://demo/demo.gd" id="3_demo"]
+[ext_resource type="Script" path="res://demo/swing.gd" id="4_swing"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMaterial_1"]
+sky_horizon_color = Color(0.66, 0.67, 0.69, 1)
+ground_horizon_color = Color(0.66, 0.67, 0.69, 1)
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("SkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+tonemap_mode = 2
+ssao_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+albedo_color = Color(0.42, 0.44, 0.47, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_drape"]
+albedo_color = Color(0.78, 0.18, 0.22, 1)
+roughness = 0.8
+cull_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Mat_curtain"]
+albedo_color = Color(0.2, 0.45, 0.78, 1)
+roughness = 0.8
+cull_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Mat_prop"]
+albedo_color = Color(0.85, 0.82, 0.74, 1)
+roughness = 0.5
+
+[sub_resource type="PlaneMesh" id="Mesh_floor"]
+material = SubResource("Mat_floor")
+size = Vector2(8, 8)
+
+[sub_resource type="PlaneMesh" id="Mesh_drape"]
+material = SubResource("Mat_drape")
+size = Vector2(1.2, 1.2)
+subdivide_width = 39
+subdivide_depth = 39
+
+[sub_resource type="SphereMesh" id="Mesh_ball"]
+material = SubResource("Mat_prop")
+radius = 0.3
+height = 0.6
+
+[sub_resource type="PlaneMesh" id="Mesh_curtain"]
+material = SubResource("Mat_curtain")
+size = Vector2(1.2, 1.1)
+subdivide_width = 29
+subdivide_depth = 27
+orientation = 2
+
+[sub_resource type="CapsuleMesh" id="Mesh_swinger"]
+material = SubResource("Mat_prop")
+radius = 0.12
+height = 0.7
+
+[node name="Demo" type="Node3D"]
+script = ExtResource("3_demo")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.83205, 0, -0.5547, -0.412021, 0.669534, -0.618031, 0.371391, 0.742781, 0.557086, 2, 4, 3)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.965363, -0.260909, 0, 0.260909, 0.965363, 1.1, 1.75, 3.7)
+fov = 50.0
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_floor")
+
+[node name="FloorCollider" type="Node3D" parent="Floor"]
+script = ExtResource("2_collider")
+shape = 0
+
+[node name="Ball" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("Mesh_ball")
+
+[node name="BallCollider" type="Node3D" parent="Ball"]
+script = ExtResource("2_collider")
+radius = 0.3
+
+[node name="Drape" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 0, 1.05, 0)
+mesh = SubResource("Mesh_drape")
+script = ExtResource("1_cloth")
+
+[node name="Curtain" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 1.35, 0)
+mesh = SubResource("Mesh_curtain")
+script = ExtResource("1_cloth")
+pin_mode = 4
+
+[node name="Swinger" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.75, 0)
+script = ExtResource("4_swing")
+
+[node name="Mesh" type="MeshInstance3D" parent="Swinger"]
+mesh = SubResource("Mesh_swinger")
+
+[node name="SwingerCollider" type="Node3D" parent="Swinger"]
+script = ExtResource("2_collider")
+shape = 2
+radius = 0.12
+height = 0.7
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="Help" type="Label" parent="Hud"]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 600.0
+offset_bottom = 60.0
+text = "NeDO cloth  ·  Space: reset  ·  S: toggle self-collision"

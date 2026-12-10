@@ -1,0 +1,24 @@
+; Engine configuration file.
+; Opening this folder in Godot runs the demo. To use NeDO in your own project, copy
+; addons/nedo into it and enable "NeDO Cloth" under Project Settings > Plugins.
+
+config_version=5
+
+[application]
+
+config/name="NeDO for Godot"
+config/description="GPU cloth with the Neural Deformable Optimizer."
+run/main_scene="res://demo/demo.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/nedo/plugin.cfg")
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[rendering]
+
+renderer/rendering_method="forward_plus"

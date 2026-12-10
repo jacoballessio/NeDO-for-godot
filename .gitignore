@@ -1,0 +1,8 @@
+.godot/
+tools/cpu/*.so
+tools/cpu/kernels.cpp
+tools/cpu/kernels_cpp.inc
+tools/cpu/kernel_ids.py
+tools/**/*.npy
+tools/**/*.log
+__pycache__/

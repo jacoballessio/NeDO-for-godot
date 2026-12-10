@@ -1,0 +1,11 @@
+NeDO for Godot
+Copyright 2026 jacoballessio
+
+This product is a port of the Neural Deformable Optimizer (NeDO),
+https://github.com/zhojyu/nedo, licensed under the Apache License 2.0.
+The bundled network weights (addons/nedo/weights/) are converted from the NeDO
+checkpoint checkpoints/2026-12-05.pt of that repository.
+
+Parts of the contact code (divide-and-truncate, separating planes) follow NeDO's
+adaptation of Newton (https://github.com/newton-physics/newton), Apache License 2.0,
+Copyright (c) 2025-2026 The Newton Developers.
